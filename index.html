@@ -7,7 +7,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#E3E5E1;--stone:#D6D8D7;--surface:#EEF0EC;--card:#F6F7F5;--ink:#141719;--muted:#565D59;--soft:#7C827E;--faint:#9AA09C;--line:rgba(20,23,25,.14);--signal:#2B45E8;--signal-t:rgba(43,69,232,.1);--stage:#CDD1CB;--glass:rgba(255,255,255,.62);--glass-line:rgba(255,255,255,.85);--on-ink:#fff;--ghostc:rgba(255,255,255,.4)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121415;--stone:#1B1E1F;--surface:#191C1D;--card:#1C1F20;--ink:#ECEEEA;--muted:#A3A9A5;--soft:#8C928E;--faint:#6F7571;--line:rgba(236,238,234,.14);--signal:#8193FF;--signal-t:rgba(129,147,255,.14);--stage:#1E2223;--glass:rgba(30,34,35,.7);--glass-line:rgba(236,238,234,.14);--on-ink:#121415;--ghostc:rgba(255,255,255,.05)}}
 :root[data-theme="dark"]{--bg:#121415;--stone:#1B1E1F;--surface:#191C1D;--card:#1C1F20;--ink:#ECEEEA;--muted:#A3A9A5;--soft:#8C928E;--faint:#6F7571;--line:rgba(236,238,234,.14);--signal:#8193FF;--signal-t:rgba(129,147,255,.14);--stage:#1E2223;--glass:rgba(30,34,35,.7);--glass-line:rgba(236,238,234,.14);--on-ink:#121415;--ghostc:rgba(255,255,255,.05)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -474,7 +473,7 @@ const lite=document.getElementById('lite');lite.addEventListener('click',()=>{co
  if(on){lap.style.transform='none';ph.forEach(p=>p.style.transform='none');document.querySelectorAll('.rv,.claim').forEach(e=>e.classList.add('in','show'))}else onScroll();
  try{localStorage.setItem('lite',on?'1':'0')}catch(e){}});
 try{if(localStorage.getItem('lite')==='1')lite.click()}catch(e){}
-document.getElementById('theme').addEventListener('click',()=>{const dark=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;R.dataset.theme=dark?'light':'dark'});
+document.getElementById('theme').addEventListener('click',()=>{const dark=R.dataset.theme==='dark';R.dataset.theme=dark?'light':'dark'});
 renderClaims();buildCopy();
 // ---- scripted film: storyboard ----
 // 1 claims drop in (overshoot, staggered) · 2 cursor arcs to claim 1, hesitates, click, source lights up, camera push in
