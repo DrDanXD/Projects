@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan visa guide · concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, welcoming. A ministry page that reads like a good travel desk
+   IDEA: the gate. A visa is your gate into Japan, so the page is laid out as a path through one
+   PICTURE: painted dawn scene, torii in still water, Fuji behind, cherry blossom
+   COLOUR and TYPE: ink on white, morning sky blue, one vermilion from the torii. Shippori Mincho + Zen Kaku Gothic
+   MODE: Glow Glass (ron-lab-design), signal vermilion. Patterns P1 proof row, P3 two-tone heads, P7 floating cards, P9 odometer, P12 glass FAQ
+   LAYOUT: one living painted world fixed behind the page, dawn to dusk to night as you scroll; content on glass sheets */
+:root{color-scheme:light;
+  --ink:#161C2E;--ink-2:#3B4459;--ink-3:#566074;--line:rgba(26,32,51,.1);
+  --paper:#FFFFFF;--mist:#F4F6FA;--sky:#E6EEFA;--dawn:#FBF1EC;
+  --shu:#C23A1F;--shu-dark:#A32F17;--shu-soft:#FBEAE4;
+  --ease:cubic-bezier(.2,.7,.2,1);--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN",Georgia,serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.65 var(--gothic);zoom:var(--z,1);color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:-0.01em;text-wrap:balance}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;font:500 16px/1 var(--gothic);text-decoration:none;transition:transform 160ms var(--ease),background-color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn-shu{background:var(--shu);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.72);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn-shu:hover{background:var(--shu-dark)}.btn-ghost:hover{background:#fff}}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* scroll choreography */
+.js [data-r="up"]{opacity:0;transform:translateY(28px);transition:opacity 700ms var(--ease),transform 800ms var(--ease)}
+.js [data-r="up"].seen{opacity:1;transform:none}
+.js [data-r="rows"]>*{opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease) calc(var(--i,0)*55ms),transform 620ms var(--ease) calc(var(--i,0)*55ms)}
+.js [data-r="rows"].seen>*{opacity:1;transform:none}
+.js [data-r="head"] h2{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 900ms var(--ease) 120ms,transform 900ms var(--ease) 120ms}
+.js [data-r="head"] p{opacity:0;transition:opacity 700ms ease 380ms}
+.js [data-r="head"].seen h2{clip-path:inset(0 0 -10% 0);transform:none}
+.js [data-r="head"].seen p{opacity:1}
+.rail{position:fixed;left:22px;top:50%;transform:translate(-8px,-50%);z-index:30;display:none;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity 400ms ease,transform 500ms var(--ease)}
+.rail.show{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.rail .track{position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:rgba(22,28,46,.1);border-radius:2px;overflow:hidden}
+.rail .fill{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--shu);transform-origin:top;transform:scaleY(0)}
+.rail a{position:relative;display:flex;align-items:center;gap:10px;text-decoration:none}
+.rail b{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font:600 13px var(--mincho);background:var(--paper);color:var(--ink-3);box-shadow:0 0 0 1px var(--line);transition:background-color 250ms ease,color 250ms ease,transform 300ms var(--ease)}
+.rail a.on b{background:var(--shu);color:#fff;box-shadow:none;transform:scale(1.08)}
+.rail a span{font-size:13px;color:var(--ink-2);background:rgba(255,255,255,.92);padding:4px 10px;border-radius:999px;opacity:0;transform:translateX(-4px);transition:opacity 180ms ease,transform 180ms var(--ease);pointer-events:none;white-space:nowrap;box-shadow:0 0 0 1px var(--line)}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail.dark b{background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);box-shadow:none}
+.rail.dark .track{background:rgba(255,255,255,.15)}
+@media (min-width:1260px){.rail{display:flex}}
+@media (prefers-reduced-motion:reduce){.js [data-r] *,.js [data-r]{opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
+</head>
+<body>
+<div class="world" aria-hidden="true">
+  <div class="layer dawn"><img class="paint" src="hero.webp" alt="" fetchpriority="high"></div>
+  <div class="layer dusk"><img src="dusk.webp" alt="" loading="lazy"></div>
+  <div class="layer night"><img src="night.webp" alt="" loading="lazy"></div>
+  <div class="mist"><i></i><i></i></div>
+  <canvas class="petals"></canvas>
+</div>
+
+<style>
+.concept{background:var(--ink);color:rgba(255,255,255,.75);font-size:13px;text-align:center;padding:8px 16px}
+.concept b{color:#fff;font-weight:500}.concept a{color:#fff}
+header{position:absolute;left:0;right:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{display:grid;place-items:center;border-radius:8px;background:var(--shu);color:#fff;font-family:var(--mincho);font-weight:600}
+.mark .seal{width:36px;height:36px;font-size:19px}
+.mark b{font-weight:500;display:block;line-height:1.2;white-space:nowrap}
+.mark small{display:block;font-size:12px;color:var(--ink-2);line-height:1.2}
+.nav ul{display:flex;gap:2px;list-style:none;font-size:15px;padding:5px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);opacity:.82;transition:opacity 150ms ease,background-color 150ms ease}
+@media (hover:hover) and (pointer:fine){.nav ul a:hover{opacity:1;background:rgba(255,255,255,.85)}}
+.lang{white-space:nowrap;flex-shrink:0;font-family:var(--mincho);font-size:15px;text-decoration:none;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.78)}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:500}
+.skip:focus{top:12px}
+.util{display:flex;align-items:center;gap:10px}
+.tsize{display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(255,255,255,.78);font-size:13px;color:var(--ink-2)}
+.tsize span{margin-right:6px}
+.tsize button{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:500 14px var(--gothic);cursor:pointer;transition:background-color 150ms ease}
+.tsize button:nth-of-type(2){font-size:16px}.tsize button:nth-of-type(3){font-size:19px}
+.tsize button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tsize button:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+@media (max-width:960px){.nav ul{display:none}}
+@media (max-width:520px){.tsize span{display:none}}
+@media (max-width:520px){.mark small{display:none}}
+</style>
+<div class="concept"><b>Concept redesign</b> by Dhiyanesh of the MOFA visa page. Not an official Government of Japan website. Official page: <a href="https://www.mofa.go.jp/j_info/visit/visa/index.html">mofa.go.jp/j_info/visit/visa</a></div>
+
+<script>document.documentElement.classList.replace("nojs","js")</script>
+<a class="skip" href="#main">Skip to main content</a>
+<div style="position:relative;z-index:1">
+<header><div class="wrap nav">
+  <a class="mark" href="#top"><span class="seal" aria-hidden="true">門</span><span><b>Fuji Path</b><small>Concept guide to Japan's visa page</small></span></a>
+  <ul><li><a href="#apply">Apply</a></li><li><a href="#about">About visas</a></li><li><a href="#docs">Documents</a></li><li><a href="#faq">FAQ</a></li><li><a href="#news">News</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="util"><div class="tsize" role="group" aria-label="Text size"><span>Text</span><button data-z="1" aria-pressed="true" aria-label="Normal text">A</button><button data-z="1.12" aria-pressed="false" aria-label="Larger text">A</button><button data-z="1.25" aria-pressed="false" aria-label="Largest text">A</button></div><a class="lang" lang="ja" href="https://www.mofa.go.jp/mofaj/toko/visa/index.html">日本語</a></div>
+</div></header>
+
+<style>
+.world{position:fixed;inset:0;z-index:0;overflow:hidden;background:#9DBBE9}
+.world .layer{position:absolute;inset:0;opacity:0;will-change:opacity,transform;transform-origin:76% 62%}
+.world .dawn{opacity:1}
+.world::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.world img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 52%}
+.concept,main,footer{position:relative;z-index:1}
+.hero{position:relative;min-height:100svh;overflow:hidden}
+.interlude{position:relative;z-index:1;height:46vh;display:flex;align-items:center;justify-content:flex-start;padding-left:max(5vw,24px)}
+.interlude span{font-family:var(--mincho);font-size:clamp(2rem,5vw,3.6rem);letter-spacing:.3em;color:rgba(255,255,255,.92);text-shadow:0 2px 24px rgba(20,24,48,.35);writing-mode:vertical-rl;opacity:0;transform:translateY(20px);transition:opacity 900ms ease,transform 1100ms var(--ease)}
+.interlude.seen span{opacity:1;transform:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(234,240,251,.86) 0%,rgba(234,240,251,.55) 32%,rgba(234,240,251,0) 56%);pointer-events:none}
+.hero .copy{position:relative;z-index:2;padding:120px 0 200px}
+.hero h1{font-size:clamp(3rem,7.2vw,6.6rem);font-weight:500;line-height:1.02;letter-spacing:-0.025em;max-width:9ch;margin-bottom:10px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:600px;margin-top:28px}
+.proof>div{border-left:1px solid rgba(22,28,46,.18);padding-left:14px}
+.proof b{font-family:var(--mincho);font-weight:500;font-size:40px;line-height:1;color:var(--shu);display:inline-flex;height:1em;overflow:hidden;vertical-align:bottom;font-variant-numeric:tabular-nums}
+.proof b .col{display:flex;flex-direction:column;transition:transform 1000ms var(--ease)}
+.proof b .col i{font-style:normal;height:1em;line-height:1}
+.proof .u{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-left:6px;letter-spacing:.04em}
+.proof small{display:block;font-size:13px;color:var(--ink-3);margin-top:6px;line-height:1.4}
+.floats{position:absolute;right:max(3vw,24px);top:18%;width:min(300px,24vw);z-index:2;display:grid;gap:12px}
+.fc{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 30px rgba(20,24,48,.12)}
+.fc .n{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--shu);color:#fff;font:600 14px var(--mincho);flex-shrink:0}
+.fc b{display:block;font-weight:500;font-size:15px;line-height:1.25}
+.fc small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);margin-top:2px;letter-spacing:.02em}
+.f2{margin-left:-28px}.f3{margin-left:16px}
+@media (prefers-reduced-motion:no-preference){
+  .fc{animation:floatin 800ms var(--ease) both}
+  .f1{animation-delay:900ms}.f2{animation-delay:1000ms}.f3{animation-delay:1120ms}
+  @keyframes floatin{from{opacity:0;transform:translateY(18px) scale(.97)}}
+}
+@media (max-width:1100px){.floats{display:none}}
+.hero .jp{font-family:var(--mincho);font-size:clamp(1.1rem,1.7vw,1.35rem);letter-spacing:.08em;color:#33406A;margin-bottom:20px}
+.hero p.lede{font-size:clamp(1.08rem,1.4vw,1.2rem);max-width:48ch;color:#28324A;margin-bottom:24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .copy{will-change:transform,opacity}
+.world .paint{transform-origin:68% 55%}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--ink-2);margin-bottom:18px}
+.crumbs a{color:var(--ink-2)}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:600px}
+.tasks a{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.9);text-decoration:none;font-weight:500;line-height:1.3;box-shadow:0 1px 2px rgba(22,28,46,.06),0 0 0 1px rgba(22,28,46,.06);transition:background-color 160ms ease,box-shadow 160ms ease,transform 160ms var(--ease)}
+.tasks a:active{transform:scale(.98)}
+.tasks a small{display:block;font-weight:400;font-size:14px;color:var(--ink-3);margin-top:2px}
+.tasks svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:var(--shu);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover) and (pointer:fine){.tasks a:hover{background:#fff;box-shadow:0 0 0 1.5px var(--shu)}}
+.tasks a:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+.still{position:fixed;right:20px;bottom:20px;z-index:40;box-shadow:0 2px 10px rgba(20,24,48,.15);border:0;cursor:pointer;font:500 13px var(--gothic);color:var(--ink);background:rgba(255,255,255,.78);padding:8px 14px;border-radius:999px}
+.still:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+.world.paused .mist i{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.still{display:none}}
+@media (max-width:760px){.tasks{grid-template-columns:1fr}.still{right:12px;bottom:12px}}
+.mist{position:absolute;left:0;right:0;top:54%;height:22%;pointer-events:none;overflow:hidden}
+.mist i{position:absolute;top:0;width:70%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0))}
+.mist i:first-child{left:-10%}.mist i:last-child{left:45%;top:18%;height:80%;opacity:.7}
+.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .world .paint{animation:settle 2200ms var(--ease) both}
+  @keyframes settle{from{transform:scale(1.07);opacity:.4}}
+  .in{animation:rise 700ms var(--ease) var(--d,0ms) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .mist i:first-child{animation:drift 26s ease-in-out infinite alternate}
+  .mist i:last-child{animation:drift 34s ease-in-out -9s infinite alternate-reverse}
+  @keyframes drift{to{transform:translateX(18%)}}
+  .seal.stamp{opacity:0}
+  .seal.stamp.on{animation:stamp 460ms cubic-bezier(.3,1.4,.5,1) both}
+  @keyframes stamp{0%{opacity:0;transform:scale(1.45) rotate(-10deg)}55%{opacity:1;transform:scale(.94) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+}
+@media (max-width:760px){
+  .hero{min-height:0}
+  .hero::after{display:none}
+  .world img{object-position:72% 50%}
+  .hero .copy{margin:58vw auto 24px;width:calc(100% - 24px);padding:26px 20px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .interlude{height:32vh}
+  .proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.proof b{font-size:30px}.proof small{font-size:12px}
+}
+</style>
+<section class="hero" id="top">
+  <button class="still" aria-pressed="false">Pause animation</button>
+  <div class="wrap copy">
+    <nav class="crumbs in" style="--d:120ms" aria-label="Breadcrumb"><a href="https://www.mofa.go.jp/">Top</a><span aria-hidden="true">›</span><span>Consular services</span><span aria-hidden="true">›</span><span aria-current="page">Visa</span></nav>
+    <h1 class="in" style="--d:180ms">Your gate to Japan</h1>
+    <div class="jp in" style="--d:300ms" lang="ja">日本のビザ案内</div>
+    <p class="lede in" style="--d:360ms">Find the right visa in a few taps. Start with what you need.</p>
+    <div class="tasks in" style="--d:440ms" role="list">
+      <a role="listitem" href="#short"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg><span>Visit for a short trip<small>Tourism, business, family</small></span></a>
+      <a role="listitem" href="#long"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg><span>Work, study or live here<small>Long-term stay</small></span></a>
+      <a role="listitem" href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3Z"/></svg><span>Check if I need a visa<small>Visa-exempt list</small></span></a>
+      <a role="listitem" href="#docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span>Download forms<small>Application and letters</small></span></a>
+    </div>
+    <div class="proof in" style="--d:560ms">
+      <div><b class="odo" data-to="1">0</b><span class="u">week</span><small>Typical processing, if requirements are met</small></div>
+      <div><b class="odo" data-to="6">0</b><span class="u">languages</span><small>Application form downloads</small></div>
+      <div><b class="odo" data-to="9">0</b><span class="u">places</span><small>Countries and regions whose residents can apply online</small></div>
+    </div>
+  </div>
+  <div class="floats" aria-hidden="true">
+    <div class="fc f1"><span class="n" lang="ja">一</span><div><b>Prepare documents</b><small>Form, photo, passport</small></div></div>
+    <div class="fc f2"><span class="n" lang="ja">二</span><div><b>Apply at your embassy</b><small>Or JAPAN eVISA online</small></div></div>
+    <div class="fc f3"><span class="n" lang="ja">三</span><div><b>Landing permission</b><small>Granted when you arrive</small></div></div>
+  </div>
+</section>
+</div>
+
+<style>
+.notes{position:relative;z-index:3;margin-top:-140px}
+.notes .card{background:var(--paper);border-radius:20px;padding:28px 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;box-shadow:0 1px 2px rgba(26,32,51,.05),0 12px 32px rgba(26,32,51,.08)}
+.note b{display:block;font-weight:500;margin-bottom:4px}
+.note p{font-size:15px;color:var(--ink-2)}
+.note a{color:var(--shu-dark)}
+.note.warn b{color:var(--shu-dark)}
+@media (max-width:900px){.notes{margin-top:0;padding-top:8px}.notes .card{grid-template-columns:1fr;gap:20px;padding:24px;box-shadow:0 0 0 1px var(--line)}}
+</style>
+<div class="wrap notes"><div class="card in" style="--d:620ms">
+  <div class="note"><b>A visa doesn't guarantee entry</b><p>It's one requirement under Japan's Immigration Control and Refugee Recognition Act. An immigration officer grants landing permission when you arrive.</p></div>
+  <div class="note"><b>You can't get a visa inside Japan</b><p>Visas are issued only by Japanese embassies and consulates abroad. For status of residence, see the <a href="https://www.moj.go.jp/isa/index.html">Immigration Services Agency</a>.</p></div>
+  <div class="note warn"><b>Watch for fake visa sites</b><p>Fraudulent websites, social media and emails ask applicants for payment. <a href="https://www.mofa.go.jp/ca/fna/page23e_000476.html">Read the warning</a>.</p></div>
+</div></div>
+
+<style>
+section.band{padding:56px 0}
+section.band>.wrap{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);border-radius:28px;padding:clamp(28px,5vw,64px);box-shadow:0 24px 64px rgba(16,24,48,.14)}
+@media (max-width:760px){section.band>.wrap{width:calc(100% - 24px);border-radius:22px;padding:28px 20px}}
+.updated{font-size:14px;color:var(--ink-3);margin:0 0 36px}
+#main:focus{outline:none}
+.head{display:grid;grid-template-columns:64px minmax(0,1fr);gap:24px;align-items:start;margin-bottom:48px}
+.head .seal{width:64px;height:64px;font-size:30px}
+.head h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:500;letter-spacing:-0.015em;line-height:1.12}
+.head h2 .g{color:var(--ink-3)}
+.contact .head h2 .g{color:rgba(255,255,255,.55)}
+.faq .head h2 .g{color:rgba(255,255,255,.7)}
+.head p{color:var(--ink-2);margin-top:10px;max-width:60ch}
+@media (max-width:700px){.head{grid-template-columns:48px minmax(0,1fr);gap:16px}.head .seal{width:48px;height:48px;font-size:22px}section.band{padding:36px 0}}
+.paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.path{border-radius:20px;padding:32px;background:var(--mist)}
+.path.long{background:var(--dawn)}
+.path h3{font-size:26px;line-height:1.2}
+.path .for{color:var(--ink-2);margin:6px 0 24px}
+.path .label{font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips a{text-decoration:none;font-size:15px;padding:9px 14px;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow 160ms ease,color 160ms ease}
+@media (hover:hover) and (pointer:fine){.chips a:hover{box-shadow:inset 0 0 0 1.5px var(--shu);color:var(--shu-dark)}}
+.links{list-style:none;border-top:1px solid var(--line)}
+.links li{border-bottom:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;text-decoration:none;font-weight:500}
+.links a span{font-weight:400;color:var(--ink-3);font-size:15px;text-align:right}
+@media (hover:hover) and (pointer:fine){.links a:hover{color:var(--shu-dark)}}
+.coe{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:12px;padding:16px 18px;margin-bottom:24px;font-size:15px;color:var(--ink-2)}
+.coe b{color:var(--ink);font-weight:500}
+.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:20px;padding:28px 32px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.time .big{font-family:var(--mincho);font-size:clamp(3rem,6vw,4.6rem);line-height:1;color:var(--shu)}
+.time .big small{font-size:.4em;color:var(--ink-2);margin-left:6px}
+.time p{color:var(--ink-2);max-width:56ch}
+.days{display:flex;gap:6px;margin-top:12px}
+.days i{width:14px;height:14px;border-radius:4px;background:var(--shu-soft);box-shadow:inset 0 0 0 1px rgba(194,58,31,.25)}
+.days i.on{background:var(--shu);box-shadow:none}
+.time a{color:var(--shu-dark)}
+.other{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:15px;color:var(--ink-2)}
+.other a{color:var(--ink);font-weight:500}
+@media (max-width:900px){.paths{grid-template-columns:1fr}.path{padding:24px}.time{grid-template-columns:1fr;gap:10px;padding:24px}}
+</style>
+<nav class="rail" aria-label="Sections"><span class="track"><span class="fill"></span></span>
+  <a href="#apply" data-s="apply"><b lang="ja">一</b><span>Apply</span></a>
+  <a href="#about" data-s="about"><b lang="ja">二</b><span>About visas</span></a>
+  <a href="#docs" data-s="docs"><b lang="ja">三</b><span>Documents</span></a>
+  <a href="#faq" data-s="faq"><b lang="ja">四</b><span>FAQ</span></a>
+  <a href="#news" data-s="news"><b lang="ja">五</b><span>News</span></a>
+  <a href="#contact" data-s="contact"><b lang="ja">六</b><span>Contact</span></a>
+</nav>
+<main id="main" tabindex="-1">
+<section class="band" id="apply"><div class="wrap">
+  <p class="updated" data-r="up">Last updated June 24, 2026 · Based on the Ministry of Foreign Affairs of Japan visa page</p>
+  <div class="head" data-r="head"><span class="seal stamp" lang="ja" aria-hidden="true">一</span><div><h2>Two paths. <span class="g">Pick by how long you'll stay.</span></h2><p>Prepare your documents, then apply at the Japanese embassy or consulate that covers where you live. Some travelers can apply online.</p></div></div>
+  <div class="paths">
+    <div class="path" data-r="up" id="short">
+      <h3>Short-term stay</h3>
+      <p class="for">Tourism, business, visiting relatives or friends</p>
+      <div class="label">Pick your nationality</div>
+      <div class="chips" data-r="rows">
+        <a href="https://www.mofa.go.jp/j_info/visit/visa/short/philippine.html">Philippines</a>
+        <a href="https://www.mofa.go.jp/ca/fna/page23e_000538.html">Viet Nam</a>
+        <a href="https://www.mofa.go.jp/ca/fna/page23e_000539.html">China</a>
+        <a href="https://www.mofa.go.jp/j_info/visit/visa/short/russia.html">Russia</a>
+        <a href="https://www.mofa.go.jp/ca/fna/page25e_000136.html">CIS countries, Ukraine, Georgia</a>
+        <a href="https://www.mofa.go.jp/j_info/visit/visa/short/other_visa.html">Other nationalities</a>
+      </div>
+      <ul class="links">
+        <li><a href="https://www.mofa.go.jp/j_info/visit/visa/visaonline.html">JAPAN eVISA <span>Apply online, listed countries</span></a></li>
+        <li><a href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html">Visa-exempt countries and regions <span>No visa needed</span></a></li>
+        <li><a href="https://www.mofa.go.jp/j_info/visit/visa/process/short.html">Procedure chart <span>Step by step</span></a></li>
+      </ul>
+    </div>
+    <div class="path long" data-r="up" id="long">
+      <h3>Work or long-term stay</h3>
+      <p class="for">Working, studying or living in Japan</p>
+      <div class="coe"><span class="seal" style="width:28px;height:28px;font-size:14px;flex-shrink:0" lang="ja" aria-hidden="true">証</span><span><b>You'll need a Certificate of Eligibility,</b> in principle, before you apply for this visa.</span></div>
+      <ul class="links">
+        <li><a href="https://www.mofa.go.jp/j_info/visit/visa/long/index.html">Work or long-term stay <span>Visa types</span></a></li>
+        <li><a href="https://www.mofa.go.jp/j_info/visit/visa/process/long.html">Procedure chart <span>Step by step</span></a></li>
+        <li><a href="https://www.mofa.go.jp/j_info/visit/w_holiday/index.html">Working Holiday Programmes <span>Partner countries</span></a></li>
+        <li><a href="https://www.mofa.go.jp/ca/fna/page24e_000249.html">Pre-entry tuberculosis screening <span>Philippines, Viet Nam, Indonesia, Nepal, Myanmar, China</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="time" data-r="up">
+    <div><div class="big">≈ 1<small>week</small></div><div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <p>That's about how long an application takes to process, provided all requirements are met. Some cases take longer. <a href="https://www.mofa.go.jp/j_info/visit/visa/procedure/day.html">Processing time details</a></p>
+  </div>
+  <div class="other" data-r="up">Also: <a href="https://www.mofa.go.jp/j_info/visit/visa/medical_stay.html">Visa for medical stay</a><a href="https://www.mofa.go.jp/ca/fna/page22e_000692.html">Visa exemptions for diplomatic and official passports</a><a href="https://www.mofa.go.jp/about/emb_cons/mofaserv.html">Find your embassy or consulate</a></div>
+</div></section>
+
+<style>
+.about{background:transparent}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div class="head" data-r="head"><span class="seal stamp" lang="ja" aria-hidden="true">二</span><div><h2>How visas work. <span class="g">The rules behind every application.</span></h2></div></div>
+  <ul class="links grid2" data-r="rows">
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/procedure/note.html">Points to note <span>Before you apply</span></a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/procedure/day.html">Processing time <span>About one week</span></a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/procedure/validity.html">Validity of a visa <span>How long it lasts</span></a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/procedure/pagewe_000001_00391.html">Visa fees <span>What it costs</span></a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/procedure/issuance.html">Visa requirements <span>What's checked</span></a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/system/index.html">Visas and landing permission <span>At the airport</span></a></li>
+  </ul>
+</div></section>
+<div class="interlude" aria-hidden="true"><span lang="ja">夕暮れ</span></div>
+
+<style>
+.docs .wrap2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.form{border-radius:20px;padding:32px;background:var(--dawn);position:relative;overflow:hidden}
+.form h3{font-size:24px;margin-bottom:6px}
+.form p{color:var(--ink-2);margin-bottom:20px;font-size:15px}
+.form .chips{margin:0}
+.form svg{position:absolute;right:24px;top:24px;width:64px;opacity:.9}
+.stampnote{display:flex;gap:12px;align-items:center;margin-top:20px;font-size:15px;color:var(--ink-2)}
+.stampnote i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--shu);position:relative;flex-shrink:0}
+.stampnote i::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:var(--shu);transform:rotate(-45deg)}
+.pdf{font-family:var(--mono);font-size:11px;color:var(--ink-3);font-weight:400;letter-spacing:.04em}
+@media (max-width:900px){.docs .wrap2{grid-template-columns:1fr}.form{padding:24px}}
+</style>
+<section class="band docs" id="docs"><div class="wrap">
+  <div class="head" data-r="head"><span class="seal stamp" lang="ja" aria-hidden="true">三</span><div><h2>Application documents. <span class="g">Download, fill in, print.</span></h2><p>Fill the PDFs in with Adobe Acrobat Reader.</p></div></div>
+  <div class="wrap2">
+    <div class="form" data-r="up">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="40" height="52" rx="4" fill="#fff"/><rect x="18" y="16" width="24" height="3" rx="1.5" fill="#C9CEDA"/><rect x="18" y="24" width="18" height="3" rx="1.5" fill="#C9CEDA"/><rect x="18" y="32" width="22" height="3" rx="1.5" fill="#C9CEDA"/><circle cx="44" cy="46" r="10" fill="#C23A1F"/><path d="M39.5 46l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Visa application form</h3>
+      <p>Choose your language</p>
+      <div class="chips">
+        <a href="https://www.mofa.go.jp/files/000124525.pdf">English <span class="pdf">PDF</span></a>
+        <a href="https://www.mofa.go.jp/files/000124527.pdf">简体中文 <span class="pdf">PDF</span></a>
+        <a href="https://www.mofa.go.jp/mofaj/toko/visa/pdfs/application1_c2.pdf">繁體中文 <span class="pdf">PDF</span></a>
+        <a href="https://www.mofa.go.jp/j_info/visit/visa/pdfs/application1_k.pdf">한국어 <span class="pdf">PDF</span></a>
+        <a href="https://www.mofa.go.jp/j_info/visit/visa/pdfs/application1_p.pdf">Português <span class="pdf">PDF</span></a>
+        <a href="https://www.mofa.go.jp/j_info/visit/visa/pdfs/application1_e.pdf">Español <span class="pdf">PDF</span></a>
+      </div>
+      <div class="stampnote"><i aria-hidden="true"></i>Company seals are no longer required</div>
+    </div>
+    <ul class="links" data-r="rows">
+      <li><a href="https://www.mofa.go.jp/files/000262545.pdf">Letter of Guarantee <span>PDF</span></a></li>
+      <li><a href="https://www.mofa.go.jp/files/000137089.pdf">Invitation letter, single entry <span>PDF</span></a></li>
+      <li><a href="https://www.mofa.go.jp/files/100441260.pdf">Invitation letter, multiple entry <span>PDF</span></a></li>
+      <li><a href="https://www.mofa.go.jp/files/000262546.pdf">List of visa applicants <span>PDF</span></a></li>
+      <li><a href="https://www.mofa.go.jp/files/000262547.pdf">Overview of company or organization <span>PDF</span></a></li>
+      <li><a href="https://www.mofa.go.jp/files/000262548.pdf">Itinerary in Japan <span>PDF</span></a></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.faq{background:transparent}
+.faq>.wrap{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.faq .head h2{color:#fff;text-shadow:0 2px 20px rgba(20,24,48,.45)}
+.faq .more{color:#fff!important;text-shadow:0 1px 12px rgba(20,24,48,.5)}
+.qs{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qs a{display:flex;gap:16px;align-items:center;padding:18px 18px 18px 22px;border-radius:999px;background:rgba(18,20,38,.48);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);color:#fff;text-decoration:none;font-weight:500;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background-color 180ms ease}
+.qs a::after{content:"+";margin-left:auto;flex-shrink:0;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-weight:400;font-size:18px}
+.qs a::before{content:"問";font-family:var(--mincho);color:#FFB39E;font-weight:600;flex-shrink:0}
+@media (hover:hover) and (pointer:fine){.qs a:hover{background:rgba(18,20,38,.66)}}
+@media (max-width:760px){.qs a{border-radius:18px}}
+.more{display:inline-block;margin-top:24px;color:var(--shu-dark);font-weight:500}
+@media (max-width:760px){.qs{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+  <div class="head" data-r="head"><span class="seal stamp" lang="ja" aria-hidden="true">四</span><div><h2>Questions people ask most. <span class="g">Answered by MOFA.</span></h2></div></div>
+  <ul class="qs" data-r="rows">
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/faq.html#q1-1">I want to go to Japan. Do I need a visa?</a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/faq.html#q1-2">I want to invite a foreign national to Japan. What should I do?</a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/faq.html#q1-3">How do I get a Certificate of Eligibility?</a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/faq.html#q1-4">My Certificate of Eligibility won't arrive before I apply</a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/faq.html#q3-1">Why was my visa application rejected?</a></li>
+    <li><a href="https://www.mofa.go.jp/j_info/visit/visa/faq.html#q5-5">How far am I responsible as a guarantor?</a></li>
+  </ul>
+  <a class="more" href="https://www.mofa.go.jp/j_info/visit/visa/faq.html">All frequently asked questions</a>
+</div></section>
+
+<style>
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.group h3{font-family:var(--gothic);font-weight:500;font-size:15px;color:var(--ink-3);margin-bottom:6px}
+.group ul{list-style:none;border-top:1px solid var(--line)}
+.group li{border-bottom:1px solid var(--line)}
+.group a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;text-decoration:none}
+.group time{font-family:var(--mono);color:var(--ink-3);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.group .new{color:var(--shu-dark);font-size:14px;font-weight:500}
+@media (hover:hover) and (pointer:fine){.group a:hover span:first-child{color:var(--shu-dark)}}
+@media (max-width:760px){.feed{grid-template-columns:1fr}}
+</style>
+<section class="band" id="news"><div class="wrap">
+  <div class="head" data-r="head"><span class="seal stamp" lang="ja" aria-hidden="true">五</span><div><h2>Announcements. <span class="g">New visas and easier travel.</span></h2></div></div>
+  <div class="feed">
+    <div class="group" data-r="rows"><h3>New visas</h3><ul>
+      <li><a href="https://www.mofa.go.jp/j_info/visit/visa/long/visa16.html"><span>Special Highly Skilled Professional (J-Skip)</span><span></span></a></li>
+      <li><a href="https://www.mofa.go.jp/ca/fna/page22e_001037.html"><span>Future Creation Individual (J-Find)</span><span></span></a></li>
+      <li><a href="https://www.mofa.go.jp/ca/fna/pagewe_000001_00046.html"><span>Digital Nomad</span><span></span></a></li>
+    </ul></div>
+    <div class="group" data-r="rows"><h3>Easier travel</h3><ul>
+      <li><a href="https://www.mofa.go.jp/press/release/pressite_000001_01332.html"><span>Relaxed visa requirements, United Arab Emirates ordinary passports</span><time datetime="2025-06-02">Jun 2, 2025</time></a></li>
+      <li><a href="https://www.mofa.go.jp/press/release/pressite_000001_01316.html"><span>Visa waiver for nationals of Paraguay</span><time datetime="2025-05-29">May 29, 2025</time></a></li>
+      <li><a href="https://www.mofa.go.jp/press/release/pressite_000001_00767.html"><span>Longer visa-free stay for nationals of Brunei Darussalam</span><time datetime="2024-12-02">Dec 2, 2024</time></a></li>
+    </ul></div>
+    <div class="group" data-r="rows"><h3>Statistics</h3><ul>
+      <li><a href="https://www.mofa.go.jp/press/release/pressite_000001_02448.html"><span>Number of visas issued in 2025</span><time datetime="2026-06-23">Jun 23, 2026</time></a></li>
+      <li><a href="https://www.mofa.go.jp/ca/fna/page23e_000638.html"><span>Visa statistics, all years</span><span></span></a></li>
+    </ul></div>
+    <div class="group" data-r="rows"><h3>Other</h3><ul>
+      <li><a href="https://www.mofa.go.jp/ca/fna/page24e_000249.html"><span>Pre-entry tuberculosis screening</span><span></span></a></li>
+      <li><a href="https://www.mofa.go.jp/j_info/visit/visa/topics/traffick.html"><span>Visa policy against human trafficking</span><span></span></a></li>
+      <li><a href="https://www.mofa.go.jp/ca/fna/pagewe_000638_00001.html"><span>Archives</span><span></span></a></li>
+    </ul></div>
+  </div>
+</div></section>
+<div class="interlude" aria-hidden="true"><span lang="ja">夜</span></div>
+
+<style>
+.contact{background:transparent;color:#fff}
+.contact>.wrap{background:rgba(10,16,38,.72)!important;box-shadow:0 24px 64px rgba(0,0,0,.35)!important}
+.contact .head p{color:rgba(255,255,255,.7)}
+.contact .seal{background:#fff;color:var(--shu)}
+.desk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px}
+.fresc{border-radius:20px;padding:32px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.fresc h3{font-size:22px;line-height:1.3;margin-bottom:18px}
+.fresc dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px 20px}
+.fresc dt{color:rgba(255,255,255,.6);font-size:15px}
+.fresc dd{font-variant-numeric:tabular-nums}
+.fresc dd b{font-family:var(--mincho);font-size:28px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.side{display:grid;gap:12px;align-content:start}
+.side a{display:block;padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.06);text-decoration:none;font-weight:500;transition:background-color 160ms ease}
+.side a span{display:block;font-weight:400;font-size:15px;color:rgba(255,255,255,.65);margin-top:2px}
+@media (hover:hover) and (pointer:fine){.side a:hover{background:rgba(255,255,255,.1)}}
+@media (max-width:900px){.desk{grid-template-columns:1fr}.fresc{padding:24px}.fresc dl{grid-template-columns:1fr;gap:2px}.fresc dt{margin-top:10px}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div class="head" data-r="head"><span class="seal stamp" lang="ja" aria-hidden="true">六</span><div><h2>Need help? <span class="g">Call Tokyo or your embassy.</span></h2><p>Call the visa information desk in Tokyo, or contact the embassy or consulate that covers where you live.</p></div></div>
+  <div class="desk">
+    <div class="fresc" data-r="up">
+      <h3>Foreign Residents Support Center (FRESC), MOFA Visa Information</h3>
+      <dl>
+        <dt>Navi-Dial</dt><dd><b>0570-011000</b></dd>
+        <dt>From overseas or IP phones</dt><dd><b>+81-3-5369-6577</b></dd>
+        <dt>Hours</dt><dd>Monday to Friday, 9:00 to 17:00, except holidays</dd>
+        <dt>Address</dt><dd>Yotsuya Tower 13F, 1-6-1 Yotsuya, Shinjuku-ku, Tokyo 160-0004</dd>
+      </dl>
+    </div>
+    <div class="side" data-r="rows">
+      <a href="https://www.mofa.go.jp/about/emb_cons/mofaserv.html">Embassies and consulates of Japan<span>Find the one that covers where you live</span></a>
+      <a href="https://www.moj.go.jp/isa/index.html">Immigration Services Agency of Japan<span>Status of residence and landing</span></a>
+      <a href="https://www.mofa.go.jp/mofaj/toko/visa/index.html" lang="ja">日本語ページ<span lang="en">This page in Japanese</span></a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:rgba(255,255,255,.6);font-size:14px;padding:0 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
+footer a{color:#fff}
+</style>
+</main>
+<footer><div class="wrap">
+  <span>Fuji Path · concept redesign by Dhiyanesh. Content from the Ministry of Foreign Affairs of Japan visa page, dated June 24, 2026.</span>
+  <a href="https://www.mofa.go.jp/j_info/visit/visa/index.html">Official MOFA visa page</a>
+</div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seals=[...document.querySelectorAll('.seal.stamp')];
+if(!reduce&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  seals.forEach(s=>io.observe(s));
+}else seals.forEach(s=>s.classList.add('on'));
+
+/* reveals */
+document.querySelectorAll('[data-r="rows"]').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+const rv=[...document.querySelectorAll('[data-r],.interlude')];
+if(!reduce&&'IntersectionObserver' in window){
+  const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');ro.unobserve(e.target);if(e.target.classList.contains('time'))fillDays()}}),{rootMargin:'0px 0px -10% 0px',threshold:.08});
+  rv.forEach(el=>ro.observe(el));
+}else{rv.forEach(el=>el.classList.add('seen'));setTimeout(()=>fillDays(true),0)}
+function fillDays(now){document.querySelectorAll('.days i').forEach((d,i)=>now||reduce?d.classList.add('on'):setTimeout(()=>d.classList.add('on'),350+i*110))}
+/* hero push-in + rail */
+const heroEl=document.querySelector('.hero'),copy=document.querySelector('.hero .copy'),world=document.querySelector('.world'),L=[...world.querySelectorAll('.layer')],ints=[...document.querySelectorAll('.interlude')];
+const clamp=v=>Math.min(1,Math.max(0,v));let nightMix=0;const mistEl=world.querySelector('.mist');
+const rail=document.querySelector('.rail'),fill=rail.querySelector('.fill'),rlinks=[...rail.querySelectorAll('a')];
+const secs=rlinks.map(a=>document.getElementById(a.dataset.s)),mainEl=document.getElementById('main'),contactEl=document.getElementById('contact');
+let tickQ=false;
+function onScroll(){tickQ=false;const y=scrollY,vh=innerHeight;
+  const docH=document.documentElement.scrollHeight-vh,g=clamp(y/docH);
+  const mix=ints.map(el=>{const r=el.getBoundingClientRect();return clamp((vh-r.top)/(r.height+vh*.6))});
+  L[1].style.opacity=mix[0].toFixed(3);L[2].style.opacity=mix[1].toFixed(3);nightMix=mix[1];mistEl.style.opacity=(1-mix[1]*.75).toFixed(3);
+  if(!reduce){const sc=1.02+g*.1;L.forEach(l=>l.style.transform=`scale(${sc.toFixed(4)}) translateY(${(-g*18).toFixed(1)}px)`);
+    if(innerWidth>760){const h=heroEl.offsetHeight,p=clamp(y/h);copy.style.transform=`translateY(${(-p*60).toFixed(1)}px)`;copy.style.opacity=(1-p*1.4).toFixed(3)}}
+  const mt=mainEl.offsetTop,mh=mainEl.offsetHeight,pr=Math.min(1,Math.max(0,(y+vh*.5-mt)/mh));
+  fill.style.transform=`scaleY(${pr.toFixed(4)})`;rail.classList.toggle('show',y>heroEl.offsetHeight*.6);
+  let cur=0;secs.forEach((sec,i)=>{if(sec.getBoundingClientRect().top<vh*.45)cur=i});
+  rlinks.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  const cr=contactEl.getBoundingClientRect();rail.classList.toggle('dark',(cr.top<vh*.5&&cr.bottom>vh*.5)||nightMix>.6);
+}
+addEventListener('scroll',()=>{if(!tickQ){tickQ=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+/* odometer (P9) */
+document.querySelectorAll('.odo').forEach((el,k)=>{const to=+el.dataset.to;
+  if(reduce){el.textContent=to;return}
+  el.textContent='';const col=document.createElement('span');col.className='col';
+  for(let d=0;d<=9;d++){const i=document.createElement('i');i.textContent=d;col.appendChild(i)}
+  el.appendChild(col);setTimeout(()=>{col.style.transform=`translateY(-${to}em)`},900+k*90)});
+const tb=[...document.querySelectorAll('.tsize button')];
+function setZ(z){document.body.style.setProperty('--z',z);tb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));try{localStorage.setItem('tz',z)}catch(e){}}
+tb.forEach(b=>b.addEventListener('click',()=>setZ(b.dataset.z)));
+try{const z=localStorage.getItem('tz');if(z)setZ(z)}catch(e){}
+const cv=document.querySelector('.petals');
+if(cv&&!reduce){
+  const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,run=false,last=0,raf=0;
+  const COLORS=['#F7C6D3','#F4B4C6','#FBD9E2','#EFA7BC'];const nm=()=>nightMix;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const mk=(init)=>({x:init?rnd(.3,1.05)*W:rnd(.55,1.1)*W,y:init?rnd(-.1,.9)*H:rnd(-.15,.05)*H,r:rnd(4,8)*(W<700?.8:1),
+    vx:rnd(-30,-12),vy:rnd(18,34),rot:rnd(0,6.28),vr:rnd(-1.6,1.6),ph:rnd(0,6.28),sw:rnd(.8,1.6),c:COLORS[Math.random()*4|0],o:rnd(.65,.95)});
+  let ps=[];
+  function size(){const b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(24,Math.max(10,W/56)));ps=Array.from({length:n},()=>mk(true))}
+  function petal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,Math.abs(Math.cos(p.ph))*.7+.3);ctx.globalAlpha=p.o;ctx.fillStyle=p.c;
+    ctx.beginPath();ctx.moveTo(0,-p.r);ctx.bezierCurveTo(p.r*.9,-p.r*.6,p.r*.7,p.r*.7,0,p.r);ctx.bezierCurveTo(-p.r*.7,p.r*.7,-p.r*.9,-p.r*.6,0,-p.r);ctx.fill();ctx.restore()}
+  function tick(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;ctx.clearRect(0,0,W,H);
+    for(const p of ps){p.ph+=dt*p.sw*2;p.x+=(p.vx+Math.sin(p.ph)*14)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+      if(p.y>H+20||p.x<-20)Object.assign(p,mk(false));
+      const n=nm();if(n<.98){ctx.globalAlpha=1;const o=p.o;p.o=o*(1-n)*(1-n);petal(p);p.o=o}
+      if(n>.02){const fx=p.x,fy=(p.y*.6+H*.38)+Math.sin(p.ph*.7)*18,f=(.55+.45*Math.sin(p.ph*1.3))*n;
+        ctx.globalCompositeOperation='lighter';ctx.globalAlpha=f*.35;ctx.fillStyle='#C9A020';ctx.beginPath();ctx.arc(fx,fy,p.r*.9,0,6.283);ctx.fill();
+        ctx.globalAlpha=f;ctx.fillStyle='#FFF1A8';ctx.beginPath();ctx.arc(fx,fy,p.r*.3,0,6.283);ctx.fill();ctx.globalCompositeOperation='source-over'}}
+    if(run)raf=requestAnimationFrame(tick)}
+  function start(){if(run)return;run=true;last=0;raf=requestAnimationFrame(tick)}
+  function stop(){run=false;cancelAnimationFrame(raf)}
+  size();addEventListener('resize',()=>{size()});
+  let vis=true;
+  let paused=false;const pb=document.querySelector('.still');document.body.appendChild(pb);
+  pb.addEventListener('click',()=>{paused=!paused;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Play animation':'Pause animation';world.classList.toggle('paused',paused);paused?stop():vis&&start()});
+  start();
+  document.addEventListener('visibilitychange',()=>{document.hidden||paused?stop():vis&&start()});
+}
+}
+</script>
+</body>
+</html>
