@@ -1,0 +1,36 @@
+/* HeptaSenz concept switcher */
+:root{--hs-bar:38px}
+.hs-switch{position:fixed;top:0;left:0;right:0;height:var(--hs-bar);z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;box-sizing:border-box;
+  background:rgba(9,11,13,.86);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.08);
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.08em;color:#C9CED3;line-height:1}
+.hs-switch *{box-sizing:border-box}
+.hs-switch a{color:inherit;text-decoration:none}
+.hs-home{display:flex;align-items:center;gap:8px;flex:none;color:#EDEFF1!important;text-transform:uppercase;white-space:nowrap;padding:4px 2px}
+.hs-home svg{display:block}
+.hs-home:hover span{color:#A89BFF}
+.hs-sep{width:1px;height:16px;background:rgba(255,255,255,.12);flex:none}
+.hs-pills{display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);flex:none}
+.hs-pill{display:flex;align-items:center;gap:6px;height:24px;padding:0 11px;border-radius:999px;white-space:nowrap;color:#AEB5BB!important;transition:background .25s,color .25s}
+.hs-pill b{font-weight:500;color:#EDEFF1}
+.hs-pill:hover{background:rgba(255,255,255,.07);color:#EDEFF1!important}
+.hs-pill.on{background:#A89BFF;color:#0A0A12!important}
+.hs-pill.on b{color:#0A0A12}
+.hs-switch a:focus-visible{outline:2px solid #A89BFF;outline-offset:2px}
+
+/* offset the site's own fixed / absolute header below the bar */
+body.hs-on .ribbon{top:var(--hs-bar)}
+body.hs-on nav.top{top:calc(31px + var(--hs-bar))}
+@media (max-width:980px){
+  :root{--hs-bar:36px}
+  body.hs-on nav.top{top:calc(44px + var(--hs-bar))}
+  .hs-switch{justify-content:flex-start;gap:10px;padding:0 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hs-switch::-webkit-scrollbar{display:none}
+  .hs-home span{font-size:10px}
+  .hs-pill{padding:0 10px}
+  .hs-pill span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hs-pill{transition:none}}
+
+/* push page content down by the bar height so the offset site header does not cover it */
+body.hs-on{padding-top:var(--hs-bar)}
+body.hs-on .pstage{top:var(--hs-bar);height:calc(100vh - var(--hs-bar));height:calc(100svh - var(--hs-bar))}
