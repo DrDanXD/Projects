@@ -143,10 +143,19 @@
     " gl_FragColor = vec4(r, m); }";
 
   /* ---------- load ---------- */
-  function load(url){
+  function load(url, onProgress){
     return fetch(url).then(function(res){
       if(!res.ok) throw new Error("twin data " + res.status);
-      return res.arrayBuffer();
+      var total = +(res.headers.get("content-length") || 0) || 3800000;
+      if(!res.body || !res.body.getReader) return res.arrayBuffer();
+      var reader = res.body.getReader(), chunks = [], got = 0;
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done){ var out = new Uint8Array(got), o = 0; chunks.forEach(function(c){ out.set(c, o); o += c.length; }); return out.buffer; }
+          chunks.push(r.value); got += r.value.length; onProgress(Math.min(0.99, got/total)); return pump();
+        });
+      }
+      return pump();
     }).then(function(ab){
       var buf = new Uint8Array(ab), dv = new DataView(ab);
       if(String.fromCharCode(buf[0],buf[1],buf[2],buf[3]) !== "TWN1") throw new Error("bad twin file");
@@ -172,8 +181,20 @@
   stage.appendChild(renderer.domElement);
   renderer.domElement.setAttribute("aria-hidden","true");
 
-  load(new URL(BIN, document.baseURI).href).then(start).catch(function(err){
+  var tint = mode === "h2" ? "#73EB9E" : "#A89BFF";
+  var loader = document.createElement("div");
+  loader.setAttribute("aria-hidden", "true");
+  var lx = window.innerWidth < 981 ? "50%" : (mode === "h2" ? "52%" : (mode === "h3" ? "64%" : "71%"));
+  loader.style.cssText = "position:absolute;z-index:3;left:" + lx + ";top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:14px;pointer-events:none;transition:opacity .8s;font:10.5px/1 Mono,ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(233,237,238,.6)";
+  loader.innerHTML = '<svg width="64" height="72" viewBox="0 0 24 24" fill="none" stroke="' + tint + '" stroke-width=".7" style="filter:drop-shadow(0 0 8px ' + tint + ')"><path d="M12 1.2l9.6 5.4v10.8L12 22.8l-9.6-5.4V6.6z" opacity=".35"/><path class="tl-arc" d="M12 1.2l9.6 5.4v10.8L12 22.8l-9.6-5.4V6.6z" stroke-dasharray="0 66" stroke-width="1.1"/></svg><span>Assembling twin <b class="tl-n" style="color:' + tint + ';font-weight:400">0%</b></span>';
+  stage.appendChild(loader);
+  var tlArc = loader.querySelector(".tl-arc"), tlN = loader.querySelector(".tl-n");
+  function progress(f){ tlArc.setAttribute("stroke-dasharray", (f*66).toFixed(1) + " 66"); tlN.textContent = Math.round(f*100) + "%"; }
+  function hideLoader(){ progress(1); loader.style.opacity = "0"; setTimeout(function(){ loader.remove(); }, 900); }
+
+  load(new URL(BIN, document.baseURI).href, progress).then(start).catch(function(err){
     if(window.console) console.warn("HeptaSenz twin:", err);
+    loader.remove();
     stage.classList.add("nowebgl");
   });
 
@@ -200,7 +221,7 @@
         uniforms:{
           uMin:{value:vMin}, uScale:{value:vScale}, uCenter:{value:new T.Vector3().fromArray(g.center)},
           uTime:{value:0}, uGain:{value:0}, uScatter:{value:0}, uBreath:{value:0}, uBeat:{value:0},
-          uSize:{value:1.5}, uDpr:{value:dpr}, uNear:{value:1.6}, uIntro:{value:0}, uShell:{value: name === "head" ? 1 : 0.65},
+          uSize:{value:1.7}, uDpr:{value:dpr}, uNear:{value:1.6}, uIntro:{value:0}, uShell:{value: name === "head" ? 1 : 0.65},
           uKind:{value: KIND[name] || 0}, uLit:{value: SOLID[name] ? 1 : 0},
           uEyeL:{value:new T.Vector3().fromArray(eyes[0])}, uEyeR:{value:new T.Vector3().fromArray(eyes[1])},
           uColor:{value:new T.Vector3().fromArray(col)}
@@ -208,7 +229,7 @@
       });
       var pts = new T.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 1; body.add(pts);
       var c = clouds[name] = { pts:pts, mat:mat, gain:0, scatter:1, tGain:0, tScatter:1, base:col, col:col.slice(), tCol:col,
-        density: FULL[name] ? FULL[name]/g.count : 1 };
+        density: (meta.full && meta.full[name]) ? meta.full[name]/g.count : (FULL[name] ? FULL[name]/g.count : 1) };
       if(SOLID[name]){
         mat.depthTest = true;
         var dm = new T.ShaderMaterial({ vertexShader:VERT_DEPTH, fragmentShader:FRAG_DEPTH, uniforms:mat.uniforms, colorWrite:false, depthWrite:true, depthTest:true, transparent:false });
@@ -431,8 +452,13 @@
       pass(mFinal, null);
       placeTags();
     }
-    frame();
-    stage.classList.add("ready");
+    var compileScene = new T.Scene();
+    [mBright, mBlur, mFinal].forEach(function(m){ var q = new T.Mesh(quad.geometry, m); q.frustumCulled = false; compileScene.add(q); });
+    var go = function(){ hideLoader(); frame(); stage.classList.add("ready"); };
+    if(renderer.compileAsync){
+      tlN.textContent = "99%";
+      Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(compileScene, qCam)]).then(go, go);
+    } else go();
     window.__pstage = {clouds:clouds, camera:camera, root:root, body:body};
   }
 })();
