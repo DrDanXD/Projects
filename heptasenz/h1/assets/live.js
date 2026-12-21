@@ -60,7 +60,7 @@
       {n:"66", v:66/254*100, t:"days, the median time for a habit to stick", s:"Lally et al. · EJSP 2010", u:"https://doi.org/10.1002/ejsp.674"}
     ];
     var sec2 = document.createElement("section"); sec2.className = "foodband";
-    sec2.innerHTML = '<div class="wrap"><div class="fb rv in" style="--photo:url(' + img(SPICES, 2000) + ')"><div class="fb-copy"><span class="mono">What the research says</span><h2>Food is the <em>first medicine.</em></h2><p>Change the plate. The body follows.</p></div><div class="fb-stats">' +
+    sec2.innerHTML = '<div class="wrap"><div class="fb rv in"><div class="fb-img" style="background-image:url(\'' + img(SPICES, 2000) + '\')"></div><div class="fb-copy"><span class="mono">What the research says</span><h2>Food is the <em>first medicine.</em></h2><p>Change the plate. The body follows.</p></div><div class="fb-stats">' +
       B.map(function(b){ return '<a class="peb" href="' + b.u + '" target="_blank" rel="noopener">' + ring(b.n, b.v, "lg") + '<span class="pt">' + b.t + '</span><span class="src">' + b.s + ' ↗</span></a>'; }).join("") +
       '</div></div></div>';
     voices.parentNode.insertBefore(sec2, voices);

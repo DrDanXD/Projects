@@ -29,8 +29,8 @@
 /* home photo band */
 .foodband{padding-top:40px;padding-bottom:40px}
 .fb{position:relative;border-radius:30px;overflow:hidden;min-height:440px;padding:56px;display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:end;isolation:isolate;border:1px solid var(--line)}
-.fb::before{content:"";position:absolute;inset:0;background:center/cover no-repeat;background-image:var(--photo);z-index:-2;transform:scale(1.04);transition:transform 8s linear}
-.fb:hover::before{transform:scale(1.1)}
+.fb-img{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;transform:scale(1.04);transition:transform 8s linear}
+.fb:hover .fb-img{transform:scale(1.1)}
 .fb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,8,.86) 0%,rgba(5,7,8,.45) 55%,rgba(5,7,8,.2) 100%),linear-gradient(0deg,rgba(5,7,8,.75),rgba(5,7,8,0) 60%)}
 .fb-copy h2{font-size:clamp(36px,4.4vw,60px);line-height:1.02;margin:10px 0 10px}
 .fb-copy p{color:var(--muted);margin:0}
@@ -60,4 +60,4 @@
   .gtag .card.dc{width:220px;max-width:62vw}
   .gtag .card.dc .dring{width:46px;height:46px}.gtag .card.dc .dring b{font-size:13px}
 }
-@media (prefers-reduced-motion:reduce){.dring .a{transition:none}.fb::before,.pm img,.prog .ph{transition:none}}
+@media (prefers-reduced-motion:reduce){.dring .a{transition:none}.fb-img,.pm img,.prog .ph{transition:none}}
