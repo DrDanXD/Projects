@@ -5,7 +5,7 @@
   var PH = {
     "program-happy-150.html": {id:"photo-1787024231387-edccb8c44700", cap:"Idli, dosa, vada. Nothing banned.", pos:"center"},
     "program-menopause.html": {id:"photo-1544264796-acfb69e05b37", cap:"Midlife, with energy to spare.", pos:"center 30%"},
-    "program-d-diet.html":    {id:"photo-1683711984715-9cc57a5515b3", cap:"Steady sugar, starting at the plate.", pos:"center"},
+    "program-d-diet.html":    {id:"photo-1682342287771-ba352ea7e315", cap:"Steady sugar, starting at the plate.", pos:"center"},
     "program-counselling.html": {id:"photo-1573497620053-ea5300f94f21", cap:"Someone who listens first.", pos:"center 35%"}
   };
   var SPICES = "photo-1716816211590-c15a328a5ff0";
