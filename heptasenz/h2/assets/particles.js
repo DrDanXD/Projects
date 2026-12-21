@@ -301,7 +301,7 @@
     var fitBox = {ok:false, top:0, bot:0};
     function measureFit(){
       var sr = stage.getBoundingClientRect(), nav = document.querySelector("nav.top"), pills = document.querySelector(".p-pills");
-      var top = nav ? nav.getBoundingClientRect().bottom - sr.top + 18 : 120;
+      var top = nav ? nav.getBoundingClientRect().bottom - sr.top + 40 : 140;
       var bot = pills ? pills.getBoundingClientRect().top - sr.top - 14 : H - 120;
       if(mobile){ top = Math.max(top, H*0.18); bot = Math.min(bot, H - 150); }
       fitBox.ok = bot - top > 160; fitBox.top = Math.max(top, 0); fitBox.bot = Math.min(bot, H);
@@ -414,9 +414,9 @@
       /* keep the whole body between the menu and the organ buttons: solve scale and lift from the camera */
       if(mode !== "h3" && !mobile && fitBox.ok){
         var f = H / (2*Math.tan(camera.fov*Math.PI/360)), T = fitBox.top, B = fitBox.bot;
-        var sFit = (B - T) * dist / (1.76 * f);
+        var sFit = (B - T) * dist / (1.86 * f);
         sc = Math.min(sc, sFit);
-        ty = lookY + (H/2 - T) * dist / f - 0.90*sc;
+        ty = lookY + (H/2 - T) * dist / f - 0.95*sc;
       }
       root.scale.setScalar(sc);
       root.position.x = mobile ? 0.0 : (mode === "h2" ? 0.0 : (mode === "h3" ? 0.52 : 0.78));
