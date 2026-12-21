@@ -5,12 +5,12 @@
 .dring .a{fill:none;stroke:var(--signal);stroke-width:3;stroke-linecap:round;stroke-dasharray:0 999;transition:stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1)}
 .gtag.on .dring .a,.dring.seen .a{stroke-dasharray:var(--v) var(--c)}
 .dring .tk line{stroke:rgba(233,237,238,.28);stroke-width:.8}
-.dring b{position:relative;font-family:var(--sans);font-weight:300;font-size:16px;letter-spacing:-.02em;color:var(--ink);line-height:1}
+.dring b{position:relative;font-family:var(--sans);font-weight:300;font-size:13.5px;letter-spacing:-.02em;color:var(--ink);line-height:1}
 .dring b.sm{font-size:11px;text-align:center;width:40px}
 .dring.lg{width:96px;height:96px}
 .dring.lg b{font-size:28px}.dring.lg b.sm{font-size:16px;width:64px}
 
-.gtag .card.dc{display:flex;gap:12px;align-items:center;width:236px;max-width:236px;padding:12px 14px}
+.gtag .card.dc{display:flex;gap:12px;align-items:center;width:226px;max-width:226px;padding:12px 14px}
 .gtag .card.dc .dt{min-width:0}
 .gtag .card.dc small{margin-bottom:4px}
 .gtag .card.dc p{margin:0;font-size:12.5px;line-height:1.35;color:var(--ink)}
