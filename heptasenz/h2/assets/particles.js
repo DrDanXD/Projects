@@ -298,7 +298,16 @@
       rA.setSize(hw, hh); rB.setSize(hw, hh); rC.setSize(qw, qh); rD.setSize(qw, qh);
       camera.aspect = W/H; camera.updateProjectionMatrix();
     }
-    window.addEventListener("resize", resize); resize();
+    var fitBox = {ok:false, top:0, bot:0};
+    function measureFit(){
+      var sr = stage.getBoundingClientRect(), nav = document.querySelector("nav.top"), pills = document.querySelector(".p-pills");
+      var top = nav ? nav.getBoundingClientRect().bottom - sr.top + 18 : 120;
+      var bot = pills ? pills.getBoundingClientRect().top - sr.top - 14 : H - 120;
+      if(mobile){ top = Math.max(top, H*0.18); bot = Math.min(bot, H - 150); }
+      fitBox.ok = bot - top > 160; fitBox.top = Math.max(top, 0); fitBox.bot = Math.min(bot, H);
+    }
+    window.addEventListener("resize", function(){ setTimeout(measureFit, 50); });
+    window.addEventListener("resize", resize); resize(); measureFit(); setTimeout(measureFit, 600);
 
     function applyView(k){
       var f = FOCUS[k] || FOCUS.gut;
@@ -401,10 +410,17 @@
       if(mode !== "h3"){ dist = mobile ? 3.6 : 3.25; camera.position.setLength(dist); }
       camera.lookAt(0, lookY, 0);
       root.rotation.y = p * 0.9 + (mode === "h3" ? -0.25 : 0);
-      var sc = mobile ? 0.70 : (mode === "h2" ? 0.80 : 0.84);
+      var sc = mobile ? 0.70 : (mode === "h2" ? 0.80 : 0.84), ty = mobile ? -0.40 : 0.0;
+      /* keep the whole body between the menu and the organ buttons: solve scale and lift from the camera */
+      if(mode !== "h3" && !mobile && fitBox.ok){
+        var f = H / (2*Math.tan(camera.fov*Math.PI/360)), T = fitBox.top, B = fitBox.bot;
+        var sFit = (B - T) * dist / (1.76 * f);
+        sc = Math.min(sc, sFit);
+        ty = lookY + (H/2 - T) * dist / f - 0.90*sc;
+      }
       root.scale.setScalar(sc);
       root.position.x = mobile ? 0.0 : (mode === "h2" ? 0.0 : (mode === "h3" ? 0.52 : 0.78));
-      root.position.y = mobile ? -0.40 : 0.0;
+      root.position.y = ty;
 
       /* per-cloud smoothing, as the twin does */
       var s = first ? 1 : 1 - Math.exp(-dt*3.2); first = false;
