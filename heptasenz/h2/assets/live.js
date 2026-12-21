@@ -3,10 +3,10 @@
   var U = "https://images.unsplash.com/";
   function img(id, w){ return U + id + "?auto=format&fit=crop&w=" + (w||900) + "&q=70"; }
   var PH = {
-    "program-happy-150.html": {id:"photo-1680993032090-1ef7ea9b51e5", cap:"A full plate. Nothing banned."},
-    "program-menopause.html": {id:"photo-1761483281417-778013dc0177", cap:"Small rituals. Steadier days."},
-    "program-d-diet.html":    {id:"photo-1559561724-732dbca7be1e", cap:"Indian food, built for steady sugar."},
-    "program-counselling.html": {id:"photo-1680413002471-965cca788f5b", cap:"Someone to talk to. Over chai."}
+    "program-happy-150.html": {id:"photo-1787024231387-edccb8c44700", cap:"Idli, dosa, vada. Nothing banned.", pos:"center"},
+    "program-menopause.html": {id:"photo-1544264796-acfb69e05b37", cap:"Midlife, with energy to spare.", pos:"center 30%"},
+    "program-d-diet.html":    {id:"photo-1683711984715-9cc57a5515b3", cap:"Steady sugar, starting at the plate.", pos:"center"},
+    "program-counselling.html": {id:"photo-1573497620053-ea5300f94f21", cap:"Someone who listens first.", pos:"center 35%"}
   };
   var SPICES = "photo-1716816211590-c15a328a5ff0";
 
@@ -14,7 +14,7 @@
   document.querySelectorAll("a.prog[href]").forEach(function(a){
     var p = PH[a.getAttribute("href")]; if(!p) return;
     var s = document.createElement("span"); s.className = "ph"; s.setAttribute("aria-hidden","true");
-    s.style.backgroundImage = "url(" + img(p.id, 700) + ")";
+    s.style.backgroundImage = "url(" + img(p.id, 700) + ")"; s.style.backgroundPosition = p.pos;
     a.insertBefore(s, a.firstChild); a.classList.add("has-ph");
   });
 
@@ -23,7 +23,7 @@
   var hdr = document.querySelector("header.ptrack, header.phero");
   if(PH[file] && hdr){
     var sec = document.createElement("section"); sec.className = "tight photo-moment";
-    sec.innerHTML = '<div class="wrap"><figure class="pm rv in"><img loading="lazy" alt="" src="' + img(PH[file].id, 1600) + '"><figcaption><span class="mono">HeptaSenz</span><b>' + PH[file].cap + '</b></figcaption></figure></div>';
+    sec.innerHTML = '<div class="wrap"><figure class="pm rv in"><img loading="lazy" alt="" style="object-position:' + PH[file].pos + '" src="' + img(PH[file].id, 1600) + '"><figcaption><span class="mono">HeptaSenz</span><b>' + PH[file].cap + '</b></figcaption></figure></div>';
     hdr.parentNode.insertBefore(sec, hdr.nextSibling);
   }
 
