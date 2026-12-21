@@ -20,7 +20,7 @@
 
   /* 2. Program pages open with a real moment */
   var file = location.pathname.split("/").pop();
-  var hdr = document.querySelector("header.ptrack");
+  var hdr = document.querySelector("header.ptrack, header.phero");
   if(PH[file] && hdr){
     var sec = document.createElement("section"); sec.className = "tight photo-moment";
     sec.innerHTML = '<div class="wrap"><figure class="pm rv in"><img loading="lazy" alt="" src="' + img(PH[file].id, 1600) + '"><figcaption><span class="mono">HeptaSenz</span><b>' + PH[file].cap + '</b></figcaption></figure></div>';
